@@ -1,0 +1,96 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#111318"><title>جيمي</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111318;color:#eee;font:16px system-ui,sans-serif;padding:12px 16px 90px}
+h2{margin:8px 0;color:#7ee787}h3{margin:16px 0 8px}.c{background:#1c1f26;border-radius:12px;padding:12px;margin:8px 0}
+input,select,button{font:inherit;border-radius:8px;border:1px solid #333;background:#262a33;color:#eee;padding:9px;max-width:100%}
+input,select{width:100%;margin:4px 0}button{background:#238636;border:0;cursor:pointer}button.s{background:#30363d;padding:6px 10px;font-size:14px}
+.r{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#1c1f26;padding:8px;gap:8px}nav button{flex:1;background:#30363d}nav button.on{background:#238636}
+small{color:#9aa4b2}.big{font-size:48px;text-align:center;font-weight:700}progress{width:100%}summary{cursor:pointer;font-weight:600}
+</style></head><body><div id="app"></div><nav id="nav"></nav>
+<script>
+const EX={
+"صدر":[["بنش برس بالبار","نام على البنش، القبضة أوسع من الكتف، انزل لمنتصف الصدر وادفع. خلي حد يسندك."],["بنش مائل بالدمبل","ميل 30 درجة، انزل لحد مستوى الصدر وادفع لفوق. بيركز على أعلى الصدر."],["جهاز ضغط الصدر","اظبط الكرسي بحيث المقابض عند منتصف الصدر، ادفع من غير ما تقفل الكوع بعنف."],["جهاز الفراشة","ضم المقابض قدامك بكوع متني خفيف وارجع ببطء."],["كابل كروس","خطوة لقدام، ضم الإيدين قدام الصدر واعصر."],["ضغط","الجسم خط مستقيم، انزل لحد ما الصدر يقرب من الأرض."]],
+"ضهر":[["سحب عالي أمامي","اسحب البار لأعلى الصدر وكتافك لتحت، من غير مرجحة."],["سحب أرضي كابل","ضهرك مفرود، اسحب للبطن وضم لوحي الكتف."],["تجديف بالبار","ميل من الوسط وضهرك مفرود، اسحب البار لأسفل البطن."],["منشار بالدمبل","ركبة وإيد على البنش، اسحب الدمبل ناحية الوسط."],["عقلة","اطلع لحد ما دقنك تعدي البار وانزل بتحكم."],["رفعة ميتة","البار قريب من الرجل، ضهر مفرود، ادفع بالرجلين. ابدأ بوزن خفيف."]],
+"كتف":[["ضغط كتف دمبل","قاعد، ارفع الدمبلين فوق راسك من غير تقويس الضهر."],["جهاز ضغط الكتف","المقابض بمستوى الكتف، ادفع لفوق وانزل ببطء."],["رفرفة جانبي","ارفع لمستوى الكتف بكوع متني خفيف."],["رفرفة أمامي","ارفع قدامك لمستوى الكتف من غير مرجحة."],["فراشة عكسي","على الجهاز، افتح دراعاتك لورا. للكتف الخلفي."],["شراجز","ارفع كتافك ناحية ودانك وانزل. للترابيس."]],
+"باي":[["كيرل بالبار","الكوع ثابت جنبك، ارفع وانزل ببطء."],["كيرل دمبل","لف المعصم لبرا وانت طالع."],["هامر","كفوفك قدام بعض طول الحركة."],["جهاز بريتشر","دراعك ساند على المخدة، متفردش بعنف."]],
+"تراي":[["ضغط كابل لتحت","الكوع ثابت جنبك، افرد دراعك لتحت."],["فرنساوي دمبل","الدمبل ورا راسك، افرد لفوق والكوع ثابت."],["بنش ضيق","قبضة بعرض الكتف، الكوع قريب من الجسم."],["متوازي","انزل لحد ما الكوع حوالي 90 درجة واطلع."]],
+"رجل أمامي":[["سكوات","البار على الترابيس، ضهر مفرود، الركبة في اتجاه المشط. استخدم أمان القفص."],["ليج برس","رجلك بعرض الكتف، متقفلش الركبة فوق ومترفعش وسطك."],["ليج اكستنشن","محور الجهاز عند الركبة، افرد وانزل ببطء."],["هاك سكوات","ضهرك لازق في المخدة، انزل بتحكم."],["لانجز","خطوة لقدام وانزل لحد ما الركبتين حوالي 90 درجة."]],
+"رجل خلفي ومؤخرة":[["ليج كيرل","اتني ركبتك ناحية المؤخرة من غير رفع الوسط."],["رفعة رومانية","ركبة متنية خفيف، ارجع بوسطك لورا وضهرك مفرود."],["هيب ثرست","كتفك على البنش، ارفع الوسط واعصر المؤخرة."],["جهاز الأبدكتور","افتح رجلك لبرا ببطء."],["جهاز الأدكتور","ضم رجلك لجوه ببطء."]],
+"سمانة":[["سمانة واقف","اطلع على مشطك لأعلى حاجة وانزل لآخر المدى."],["سمانة قاعد","نفس الحركة وانت قاعد."]],
+"بطن":[["كرانش","ارفع كتفك عن الأرض بعضلة البطن، مش برقبتك."],["بلانك","على الكوع، الجسم مستقيم. سجل الثواني مكان العدات."],["رفع رجل متعلق","ارفع رجلك من غير مرجحة."],["كرانش كابل","على ركبتك، لف جذعك لتحت."]],
+"كارديو":[["مشاية","ابدأ ببطء وزود. سجل الدقايق مكان العدات."],["عجلة","اظبط الكرسي بحيث الركبة متنية خفيف تحت."],["أوربتراك","حركة متواصلة وضهرك مفرود."],["جهاز التجديف","ادفع برجلك الأول وبعدين اسحب بإيدك."]]};
+// لكل 100 جم: سعرات، بروتين، دهون، ألياف، سكر (قيم تقريبية)
+const FOOD={"صدور فراخ مطبوخة":[165,31,3.6,0,0],"لحمة بقري مفرومة مطبوخة":[250,26,15,0,0],"سمك بلطي مطبوخ":[128,26,2.7,0,0],"تونة مصفاة (مية)":[116,26,1,0,0],"بيض مسلوق":[155,13,11,0,1.1],"رز أبيض مطبوخ":[130,2.7,0.3,0.4,0],"مكرونة مسلوقة":[158,5.8,0.9,1.8,0.6],"عيش بلدي":[250,9,1.5,6,1],"عيش فينو / أبيض":[270,9,3,2.7,5],"شوفان ناشف":[389,17,7,10.6,1],"بطاطس مسلوقة":[87,1.9,0.1,1.8,0.9],"بطاطا مشوية":[90,2,0.2,3.3,6.5],"فول مدمس (من غير زيت)":[110,7.6,0.4,5.4,1.8],"طعمية مقلية":[330,13,18,5,2],"عدس مطبوخ":[116,9,0.4,7.9,1.8],"كشري":[170,6,3,4,2],"لبن كامل الدسم":[61,3.2,3.3,0,5],"زبادي":[61,3.5,3.3,0,4.7],"جبنة قريش":[98,11,4.3,0,2.7],"جبنة بيضا":[264,14,21,0,4],"موز":[89,1.1,0.3,2.6,12],"تفاح":[52,0.3,0.2,2.4,10],"برتقال":[47,0.9,0.1,2.4,9],"بلح / تمر":[282,2.5,0.4,8,63],"خيار":[15,0.7,0.1,0.5,1.7],"طماطم":[18,0.9,0.2,1.2,2.6],"فول سوداني":[567,26,49,8.5,4.7],"لوز":[579,21,50,12.5,4.4],"طحينة":[595,17,54,9,0.5],"زيت":[884,0,100,0,0],"سمنة":[876,0.3,99,0,0],"سكر":[387,0,0,0,100],"عسل":[304,0.3,0,0.2,82]};
+const $=s=>document.querySelector(s),V=s=>$(s).value.trim(),N=s=>Math.max(0,+V(s)||0);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const day=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const def={plans:[],logs:[],ex:[],foods:{},meals:{},steps:{},goal:8000,kg:70,cm:170,kcal:2200};
+let D={...def};try{D={...def,...JSON.parse(localStorage.gym||'{}')}}catch(e){}
+const save=()=>{try{localStorage.gym=JSON.stringify(D)}catch(e){alert('الحفظ مش شغال في المتصفح ده')}};
+let tab=0,plan=0,timer;
+const allEx=()=>[...Object.entries(EX).flatMap(([m,a])=>a.map(([n,h])=>({n,h,m}))),...D.ex];
+const foods=()=>({...FOOD,...D.foods});
+function gym(){
+ const names=allEx(),groups=[...new Set(names.map(e=>e.m))];
+ let h='<h2>التمرين</h2><h3>جداولي</h3><div class="r"><input id="pn" placeholder="اسم جدول جديد (مثلا: يوم الصدر)"><button data-a="newplan">إضافة</button></div>';
+ if(D.plans.length){plan=Math.min(plan,D.plans.length-1);
+  h+='<div class="r">'+D.plans.map((p,i)=>`<button class="s" data-a="pick" data-i="${i}" ${i==plan?'style="background:#238636"':''}>${esc(p.name)}</button>`).join('')+'</div>';
+  D.plans[plan].items.forEach((x,i)=>{const last=[...D.logs].reverse().find(l=>l.n==x.n),today=D.logs.filter(l=>l.n==x.n&&l.d==day());
+   h+=`<div class="c"><b>${esc(x.n)}</b><br><small>${x.sets} مجاميع × ${x.reps} عدة | الهدف: ${esc(x.goal||'-')}<br>${last?`آخر مرة: ${last.w} كجم × ${last.r} (${last.d}) | أعلى وزن: ${Math.max(...D.logs.filter(l=>l.n==x.n).map(l=>l.w))} كجم`:'لسه مسجلتش'}<br>النهارده: ${today.length}/${x.sets} ${today.map(l=>l.w+'×'+l.r).join('، ')}</small>
+   <div class="r"><input style="width:35%" id="w${i}" type="number" inputmode="decimal" placeholder="الوزن"><input style="width:35%" id="r${i}" type="number" inputmode="numeric" placeholder="العدات"><button data-a="log" data-i="${i}">سجل</button></div>
+   <button class="s" data-a="undo" data-i="${i}">امسح آخر مجموعة</button> <button class="s" data-a="delitem" data-i="${i}">شيل التمرين</button></div>`});
+  h+='<div class="c"><div class="r">تايمر الراحة: <button class="s" data-a="rest" data-i="60">60ث</button><button class="s" data-a="rest" data-i="90">90ث</button><button class="s" data-a="rest" data-i="120">120ث</button><b id="tm"></b></div></div><button class="s" data-a="delplan">امسح الجدول ده</button>';
+ }
+ h+='<h3>مكتبة التمارين</h3><small>عشان تضيف تمرين: اعمل جدول، واكتب المجاميع والعدات والهدف هنا، وبعدين دوس + جنب التمرين.</small><div class="g"><input id="sets" type="number" value="3" aria-label="مجاميع"><input id="reps" type="number" value="10" aria-label="عدات"><input id="goal" placeholder="هدفك"></div>';
+ groups.forEach(m=>{h+=`<details class="c"><summary>${esc(m)}</summary>`+names.filter(e=>e.m==m).map(e=>`<p><button class="s" data-a="add" data-n="${esc(e.n)}">+</button> <b>${esc(e.n)}</b><br><small>${esc(e.h)}</small></p>`).join('')+'</details>'});
+ return h+`<details class="c"><summary>ضيف جهاز أو تمرين</summary><input id="en" placeholder="الاسم"><select id="em">${groups.map(g=>`<option>${esc(g)}</option>`).join('')}</select><input id="eh" placeholder="طريقة التمرين"><button data-a="newex">حفظ</button></details>`}
+function food(){
+ const list=D.meals[day()]||[],T=[0,0,0,0,0];list.forEach(x=>x.v.forEach((v,i)=>T[i]+=v));const t=T.map(v=>Math.round(v*10)/10);
+ return `<h2>الأكل النهارده</h2><div class="c"><div class="big">${Math.round(T[0])}</div><small>سعرة من هدف ${D.kcal}</small><progress max="${D.kcal||1}" value="${T[0]}"></progress>بروتين ${t[1]}جم | دهون ${t[2]}جم<br>ألياف ${t[3]}جم | سكر ${t[4]}جم</div>
+ <div class="c"><select id="meal"><option>فطار</option><option>غدا</option><option>عشا</option><option>سناك</option></select><select id="f">${Object.keys(foods()).map(n=>`<option>${esc(n)}</option>`).join('')}</select><input id="gr" type="number" inputmode="numeric" placeholder="الكمية بالجرام"><button data-a="eat">ضيف</button></div>
+ ${list.map((x,i)=>`<div class="c">${esc(x.meal)}: <b>${esc(x.n)}</b> ${x.g}جم<br><small>${Math.round(x.v[0])} سعرة</small> <button class="s" data-a="delfood" data-i="${i}">مسح</button></div>`).join('')}
+ <details class="c"><summary>ضيف أكلة (القيم لكل 100 جم)</summary><input id="fn" placeholder="الاسم">${['سعرات','بروتين','دهون','ألياف','سكر'].map((l,i)=>`<input id="v${i}" type="number" inputmode="decimal" placeholder="${l}">`).join('')}<button data-a="newfood">حفظ</button></details>
+ <div class="c">هدف السعرات<input id="kc" type="number" value="${D.kcal}"><button data-a="setk">حفظ</button></div><small>القيم تقريبية وبتختلف حسب الطبخ والماركة. السكر بيشمل الطبيعي.</small>`}
+const km=s=>s*D.cm*0.414/100000;
+function steps(){const s=D.steps[day()]||0;
+ return `<h2>الخطوات</h2><div class="c"><div class="big" id="sc">${s}</div><progress max="${D.goal||1}" value="${s}"></progress><div>الهدف ${D.goal} | مشيت ${km(s).toFixed(2)} كم | حرقت حوالي ${Math.round(km(s)*D.kg*0.5)} سعرة</div></div>
+ <button data-a="walk">${walking?'وقف العد':'ابدأ العد'}</button><p><small>العد بيشتغل بس والتطبيق مفتوح والشاشة منورة، ودقته تقريبية. الأدق تكتب رقم عداد موبايلك تحت.</small></p>
+ <div class="c"><input id="ms" type="number" inputmode="numeric" placeholder="إجمالي خطوات النهارده"><button data-a="sets">حفظ</button></div>
+ <div class="c">الهدف<input id="sg" type="number" value="${D.goal}">وزنك (كجم)<input id="kg" type="number" value="${D.kg}">طولك (سم)<input id="cm" type="number" value="${D.cm}"><button data-a="prof">حفظ</button></div>
+ <h3>الأيام اللي فاتت</h3>${Object.entries(D.steps).sort().reverse().slice(0,7).map(([d,v])=>`<div>${d}: ${v}</div>`).join('')}
+ <h3>نسخة احتياطية</h3><button class="s" data-a="export">نزل بياناتي</button><p><small>استرجاع:</small><input type="file" id="imp" accept=".json"></p>`}
+let walking=false,g=9.8,up=false,lastT=0,lock;
+function motion(e){const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;const m=Math.hypot(a.x,a.y,a.z),now=Date.now();g=g*0.9+m*0.1;
+ if(!up&&m-g>1.2&&now-lastT>300){up=true;lastT=now;D.steps[day()]=(D.steps[day()]||0)+1;save();if(tab==2&&$('#sc'))$('#sc').textContent=D.steps[day()]}else if(m-g<0)up=false}
+async function walk(){
+ if(walking){removeEventListener('devicemotion',motion);walking=false;lock&&lock.release();return}
+ if(!window.DeviceMotionEvent)return alert('الجهاز مش بيدعم الحساس');
+ if(DeviceMotionEvent.requestPermission&&await DeviceMotionEvent.requestPermission()!='granted')return alert('لازم توافق على استخدام الحساس');
+ addEventListener('devicemotion',motion);walking=true;try{lock=await navigator.wakeLock.request('screen')}catch(e){}}
+function render(){$('#app').innerHTML=[gym,food,steps][tab]();$('#nav').innerHTML=['التمرين','الأكل','الخطوات'].map((n,i)=>`<button data-a="tab" data-i="${i}" class="${i==tab?'on':''}">${n}</button>`).join('')}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=+b.dataset.i,p=D.plans[plan],d=day();
+ if(a=='rest'){clearInterval(timer);const end=Date.now()+i*1000;timer=setInterval(()=>{const l=Math.max(0,Math.ceil((end-Date.now())/1000));if($('#tm'))$('#tm').textContent=l||'يلا!';if(!l){clearInterval(timer);navigator.vibrate&&navigator.vibrate(500)}},250);return}
+ if(a=='export'){const u=document.createElement('a');u.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));u.download='gym-backup.json';u.click();return}
+ if(a=='tab')tab=i;
+ if(a=='newplan'&&V('#pn')){D.plans.push({name:V('#pn'),items:[]});plan=D.plans.length-1}
+ if(a=='pick')plan=i;
+ if(a=='add'){if(!p)return alert('اعمل جدول الأول');p.items.push({n:b.dataset.n,sets:N('#sets')||3,reps:N('#reps')||10,goal:V('#goal')});alert('اتضاف لجدول '+p.name)}
+ if(a=='log'){if(V('#w'+i)===''||!N('#r'+i))return alert('اكتب الوزن والعدات (لو وزن جسمك اكتب 0)');D.logs.push({d,n:p.items[i].n,w:N('#w'+i),r:N('#r'+i)})}
+ if(a=='undo'){const k=D.logs.map(l=>l.n==p.items[i].n&&l.d==d).lastIndexOf(true);if(k>=0)D.logs.splice(k,1)}
+ if(a=='delitem')p.items.splice(i,1);
+ if(a=='delplan'&&confirm('تمسح الجدول؟'))D.plans.splice(plan,1);
+ if(a=='newex'&&V('#en'))D.ex.push({n:V('#en'),m:V('#em'),h:V('#eh')});
+ if(a=='eat'&&N('#gr')){const n=V('#f');(D.meals[d]=D.meals[d]||[]).push({meal:V('#meal'),n,g:N('#gr'),v:foods()[n].map(x=>x*N('#gr')/100)})}
+ if(a=='delfood')D.meals[d].splice(i,1);
+ if(a=='newfood'&&V('#fn'))D.foods[V('#fn')]=[0,1,2,3,4].map(k=>N('#v'+k));
+ if(a=='setk')D.kcal=N('#kc')||D.kcal;
+ if(a=='sets'&&V('#ms')!=='')D.steps[d]=N('#ms');
+ if(a=='prof'){D.goal=N('#sg')||D.goal;D.kg=N('#kg')||D.kg;D.cm=N('#cm')||D.cm}
+ if(a=='walk')await walk();
+ save();render()});
+document.addEventListener('change',async e=>{if(e.target.id!='imp')return;try{const j=JSON.parse(await e.target.files[0].text());if(!Array.isArray(j.plans))throw 0;D={...def,...j};save();render()}catch(x){alert('الملف مش صح')}});
+render();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
